@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>University of Southern Punjab — Official Showcase</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Playfair+Display:wght@600;800&display=swap" rel="stylesheet" />
+  <!-- AOS (Animate On Scroll) -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <style>
+    :root{
+      --usp-primary:#004080;
+      --usp-accent:#2bb4ff;
+      --usp-dark:#0a2540;
+      --usp-light:#f5f8ff;
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#222}
+    .navbar{background:linear-gradient(90deg,var(--usp-primary),#002c5c)}
+    .navbar .nav-link{color:#e6f2ff!important;opacity:.85}
+    .navbar .nav-link.active,.navbar .nav-link:hover{opacity:1}
+    .navbar-brand img{height:54px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.2))}
+
+    /* Hero */
+    .hero{position:relative;min-height:100vh;display:grid;place-items:center;color:#fff;text-align:center;overflow:hidden}
+    .hero::before{ /* bg image */
+      content:"";position:absolute;inset:0;z-index:-2;
+      background:url('https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&fit=crop&w=1600&q=60') center/cover no-repeat;
+      transform:scale(1.02);
+      filter:contrast(1.1) brightness(.8);
+    }
+    .hero::after{ /* dark overlay */
+      content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.65));z-index:-1
+    }
+    .hero h1{font-family:'Playfair Display',serif;font-weight:800;letter-spacing:.5px}
+    .hero .lead{opacity:.95}
+    .floating-shape{position:absolute;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 30% 30%, #ffffff55, #ffffff18);filter:blur(1px);animation:float 12s ease-in-out infinite}
+    .floating-shape.s1{top:10%;left:-60px;animation-delay:.6s}
+    .floating-shape.s2{bottom:12%;right:-70px;animation-delay:1.2s}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-24px)}}
+
+    /* Section base */
+    section{padding:96px 0;scroll-margin-top:88px}
+    .section-title{font-weight:800;color:var(--usp-primary);text-align:center;margin-bottom:12px}
+    .section-sub{color:#5b7083;text-align:center;margin:0 auto 36px;max-width:860px}
+
+    /* Cards & micro-interactions */
+    .card{border:0;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+    .card:hover{transform:translateY(-6px);transition:.35s cubic-bezier(.2,.8,.2,1);box-shadow:0 16px 40px rgba(0,0,0,.12)}
+    .badge-usp{background:linear-gradient(90deg,var(--usp-primary),var(--usp-accent));}
+
+    /* Feature band */
+    .feature{background:linear-gradient(180deg,#ffffff, var(--usp-light))}
+
+    /* Footer */
+    footer{background:var(--usp-dark);color:#dce9ff}
+
+    /* Back-to-top */
+    #toTop{position:fixed;right:18px;bottom:18px;border:0;border-radius:50%;width:46px;height:46px;display:grid;place-items:center;background:var(--usp-primary);color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:.3s}
+    #toTop.show{opacity:1;pointer-events:auto}
+  </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="90" tabindex="0">
+  <!-- Navbar -->
+  <nav id="mainNav" class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+        <img src="https://upload.wikimedia.org/wikipedia/en/0/0f/University_of_Southern_Punjab_logo.png" alt="USP Logo" />
+        <span class="fw-semibold">University of Southern Punjab</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto small fw-semibold">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#university">University</a></li>
+          <li class="nav-item"><a class="nav-link" href="#courses">Courses</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faculty">Professors</a></li>
+          <li class="nav-item"><a class="nav-link" href="#curriculum">Curriculum</a></li>
+          <li class="nav-item"><a class="nav-link" href="#video">Video</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header id="home" class="hero">
+    <div class="container" data-aos="zoom-in" data-aos-delay="150">
+      <h1 class="display-4 mb-3">Welcome to the University of Southern Punjab</h1>
+      <p class="lead mb-4">Shaping the future with knowledge, research, and innovation.</p>
+      <div class="d-flex flex-wrap justify-content-center gap-2">
+        <a href="#about" class="btn btn-light btn-lg px-4">Explore</a>
+        <a href="#video" class="btn btn-outline-light btn-lg px-4">Watch Video</a>
+      </div>
+    </div>
+    <div class="floating-shape s1"></div>
+    <div class="floating-shape s2"></div>
+  </header>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">About Us</h2>
+      <p class="section-sub" data-aos="fade-up" data-aos-delay="100">
+        The University of Southern Punjab (USP), located in Multan, is one of the fastest-growing private universities in Pakistan. Known for its emphasis on research, innovation, and student development, USP offers a rich, modern learning environment across multiple disciplines.
+      </p>
+      <div class="row g-4 mt-1">
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="150">
+          <div class="card h-100 p-3">
+            <div class="card-body">
+              <h5 class="fw-bold">Modern Campus</h5>
+              <p class="mb-0">Smart classrooms, well-equipped laboratories, digital library access, and collaborative study spaces.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="250">
+          <div class="card h-100 p-3">
+            <div class="card-body">
+              <h5 class="fw-bold">Student-Centered</h5>
+              <p class="mb-0">Mentorship, clubs & societies, and strong career support ensure holistic growth.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="350">
+          <div class="card h-100 p-3">
+            <div class="card-body">
+              <h5 class="fw-bold">Industry Linkages</h5>
+              <p class="mb-0">Internships, guest lectures, and projects with leading organizations.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- University Info -->
+  <section id="university" class="feature">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">University Info</h2>
+      <p class="section-sub" data-aos="fade-up" data-aos-delay="100">
+        USP offers programs across sciences, arts, management, pharmacy, law, and engineering. The vision is to become a hub of innovation and excellence in South Punjab.
+      </p>
+      <div class="row g-4 mt-2">
+        <div class="col-lg-3 col-md-6" data-aos="flip-left" data-aos-delay="150">
+          <div class="card h-100 text-center p-3">
+            <div class="card-body">
+              <span class="badge badge-usp mb-2">Mission</span>
+              <p class="mb-0">To deliver transformative education that empowers graduates to solve real-world problems.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6" data-aos="flip-left" data-aos-delay="250">
+          <div class="card h-100 text-center p-3">
+            <div class="card-body">
+              <span class="badge badge-usp mb-2">Vision</span>
+              <p class="mb-0">A research-led university known for innovation, inclusivity, and impact.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6" data-aos="flip-left" data-aos-delay="350">
+          <div class="card h-100 text-center p-3">
+            <div class="card-body">
+              <span class="badge badge-usp mb-2">Values</span>
+              <p class="mb-0">Integrity, excellence, curiosity, collaboration, and service to society.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6" data-aos="flip-left" data-aos-delay="450">
+          <div class="card h-100 text-center p-3">
+            <div class="card-body">
+              <span class="badge badge-usp mb-2">Facilities</span>
+              <p class="mb-0">Innovation labs, library, sports complex, student center, and incubation spaces.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses -->
+  <section id="courses">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Courses</h2>
+      <p class="section-sub" data-aos="fade-up" data-aos-delay="100">Flagship programs spanning undergraduate to doctoral levels.</p>
+      <div class="row g-4">
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="150">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="fw-bold">Computer Science</h5>
+              <p>Bachelor's, Master's & PhD with tracks in AI, Data Science, and Software Engineering.</p>
+              <ul class="mb-0 small">
+                <li>Programming, DSA, DB Systems</li>
+                <li>ML, Deep Learning, Big Data</li>
+                <li>DevOps & Cloud</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="250">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="fw-bold">Pharmacy</h5>
+              <p>Comprehensive pharmaceutics with strong lab and clinical exposure.</p>
+              <ul class="mb-0 small">
+                <li>Pharmacology & Toxicology</li>
+                <li>Industrial Pharmacy</li>
+                <li>Clinical Pharmacy Practice</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="350">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="fw-bold">Management Sciences</h5>
+              <p>Business Administration and Finance with leadership & entrepreneurship focus.</p>
+              <ul class="mb-0 small">
+                <li>Marketing & Analytics</li>
+                <li>Supply Chain & Operations</li>
+                <li>FinTech & Corporate Finance</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Faculty (uses your provided names) -->
+  <section id="faculty" class="feature">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Professors & Leadership</h2>
+      <p class="section-sub" data-aos="fade-up" data-aos-delay="100">Meet the distinguished faculty leading USP forward.</p>
+      <div class="row g-4">
+        <!-- Card 1 -->
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="150">
+          <div class="card h-100">
+            <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=900&q=60" class="card-img-top" alt="Prof. Dr. Ejaz Ahmad">
+            <div class="card-body">
+              <h5 class="card-title">Prof. Dr. Ejaz Ahmad</h5>
+              <p class="card-text"><strong>Head, Department of Physics</strong><br>Qualifications: M.Sc., Ph.D. (UK), Post‑Doc (UK), MCP, MCSE (USA)</p>
+            </div>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="220">
+          <div class="card h-100">
+            <img src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=crop&w=900&q=60" class="card-img-top" alt="Prof. Dr. Muhammad Altaf">
+            <div class="card-body">
+              <h5 class="card-title">Prof. Dr. Muhammad Altaf</h5>
+              <p class="card-text"><strong>Professor, Physics</strong></p>
+            </div>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="290">
+          <div class="card h-100">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=900&q=60" class="card-img-top" alt="Dr. Umair Nisar">
+            <div class="card-body">
+              <h5 class="card-title">Dr. Umair Nisar</h5>
+              <p class="card-text"><strong>Assistant Professor, Physics</strong></p>
+            </div>
+          </div>
+        </div>
+        <!-- Card 4 -->
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="360">
+          <div class="card h-100">
+            <img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?auto=format&fit=crop&w=900&q=60" class="card-img-top" alt="Prof. Dr. Muhammad Uzair">
+            <div class="card-body">
+              <h5 class="card-title">Prof. Dr. Muhammad Uzair</h5>
+              <p class="card-text"><strong>Dean, Faculty of Pharmacy</strong></p>
+            </div>
+          </div>
+        </div>
+        <!-- Card 5 -->
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="430">
+          <div class="card h-100">
+            <img src="https://images.unsplash.com/photo-1541534401786-2077eed87a74?auto=format&fit=crop&w=900&q=60" class="card-img-top" alt="Prof. Dr. Saeed Ur Rehman">
+            <div class="card-body">
+              <h5 class="card-title">Prof. Dr. Saeed Ur Rehman</h5>
+              <p class="card-text"><strong>Dean, Humanities / Dept. of Islamic Studies</strong></p>
+            </div>
+          </div>
+        </div>
+        <!-- Card 6 -->
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="500">
+          <div class="card h-100">
+            <img src="https://images.unsplash.com/photo-1544717305-996b815c338c?auto=format&fit=crop&w=900&q=60" class="card-img-top" alt="Prof. Dr. Mubasher H. Malik">
+            <div class="card-body">
+              <h5 class="card-title">Prof. Dr. Mubasher H. Malik</h5>
+              <p class="card-text"><strong>Chairperson, Computer Science & IT</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Curriculum -->
+  <section id="curriculum">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Curriculum</h2>
+      <p class="section-sub" data-aos="fade-up" data-aos-delay="100">A balanced, outcomes-based curriculum combining theory, labs, projects, and industry immersion.</p>
+      <div class="row g-4">
+        <div class="col-md-6" data-aos="fade-right" data-aos-delay="150">
+          <div class="card h-100 p-3">
+            <div class="card-body">
+              <h5 class="fw-bold">Undergraduate Framework</h5>
+              <ul class="mb-0 small">
+                <li>8-semester system with core, electives, and capstone project</li>
+                <li>General education (communication, ethics, quantitative skills)</li>
+                <li>Industry visits, hackathons, and community service</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6" data-aos="fade-left" data-aos-delay="250">
+          <div class="card h-100 p-3">
+            <div class="card-body">
+              <h5 class="fw-bold">Graduate Framework</h5>
+              <ul class="mb-0 small">
+                <li>Research methods, seminars, and advanced specialization</li>
+                <li>Publications, teaching assistantships & industry collaboration</li>
+                <li>Thesis/Dissertation with defense</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video -->
+  <section id="video" class="feature">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Discover USP</h2>
+      <p class="section-sub" data-aos="fade-up" data-aos-delay="100">Watch an introduction to the University of Southern Punjab.</p>
+      <div class="ratio ratio-16x9" data-aos="zoom-in" data-aos-delay="200">
+        <iframe src="https://www.youtube.com/embed/ws1JXwDq2hU" title="USP Introduction" allowfullscreen></iframe>
+      </div>
+      <p class="text-center mt-3" data-aos="fade-up" data-aos-delay="250">
+        Prefer YouTube directly? <a class="fw-semibold" href="https://www.youtube.com/watch?v=ws1JXwDq2hU" target="_blank" rel="noopener">Open the video in a new tab</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-4">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div class="small">University of Southern Punjab, Multan • © 2025 USP</div>
+      <div class="small opacity-75">Crafted with Bootstrap 5 • AOS animations</div>
+    </div>
+  </footer>
+
+  <!-- Back to top button -->
+  <button id="toTop" aria-label="Back to top" title="Back to top">↑</button>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      once: true,
+      duration: 800,
+      offset: 120,
+      easing: 'ease-out-cubic'
+    });
+
+    // Back-to-top visibility
+    const toTop=document.getElementById('toTop');
+    const toggleTop=()=>{
+      if(window.scrollY>400){toTop.classList.add('show')}else{toTop.classList.remove('show')}
+    };
+    window.addEventListener('scroll',toggleTop);
+    toTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  </script>
+</body>
+</html>
